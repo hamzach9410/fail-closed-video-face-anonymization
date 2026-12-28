@@ -1,0 +1,58 @@
+# Face Anonymization System Configuration
+
+# Global Settings
+project_name: "Industrial Video Facial Anonymization"
+version: "1.0.0"
+
+# Pipeline Selection
+# Options:
+#   'insightface' - InsightFace + Inswapper GAN (Sharp Identity Replacement) - REALISTIC ✅
+#   'landmark_guided_unet' - Hybrid U-Net/GAN (BEST FOR EXPRESSION PRESERVATION)
+#   'deep_privacy2' - DeepPrivacy2 (BEST FOR OVERALL QUALITY & FULL-BODY)
+preferred_engine: "insightface"
+
+# Detection Settings
+detection:
+  model: "retinaface" # options: "retinaface", "yolov8"
+  confidence_threshold: 0.5
+  nms_threshold: 0.4
+  retinaface_weights: "models/insightface"
+  yolov8_weights: "models/yolov8n-face.pt"
+
+# Tracking Settings
+tracking:
+  enabled: true
+  algorithm: "bytetrack" # options: "bytetrack", "deepsort"
+
+# Landmark Settings
+landmarks:
+  enabled: true
+  type: "mediapipe"
+  refine_landmarks: true
+
+# Anonymization Settings
+anonymization:
+  method: "identity_replacement"
+  source_bank_path: "assets/source" # For insightface-based swapping
+  inswapper_weights: "models/inswapper_128.onnx"
+  deepprivacy_weights: "models/deepprivacy2_weights"
+  deepprivacy_config: "src/anonymization/deep_privacy2/configs/anonymizers/face.py"
+  landmark_unet_weights: "models/landmark_unet.pth"
+
+# Temporal Stability
+temporal:
+  smoothing: true
+  method: "kalman" # options: "kalman", "ema"
+  ema_beta: 0.8
+
+# Video Processing
+processing:
+  batch_size: 1
+  output_format: "mp4"
+  fps_source: "original"
+
+# Training Data
+training:
+  data_dir: "data/training"
+  batch_size: 8
+  learning_rate: 0.0001

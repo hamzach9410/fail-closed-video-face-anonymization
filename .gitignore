@@ -1,0 +1,28 @@
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Raw / clinical / benchmark videos & large model binaries (NEVER commit)
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.onnx
+*.pkl
+*.pth
+*.pt
+*.task
+assets/raw/
+models/
+workspace/
+logs/
+tmp_work/
+*exposure_audit_sheet*
+*.tar.gz
+*.zip
+.DS_Store
